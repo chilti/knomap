@@ -299,12 +299,14 @@ interface SOMState {
   // PathSOM (Trajectory) State
   activeTrajectories: Set<string>;
   trajectoryLineWidth: number;
+  trajectoryLabelBold: boolean;
   isTrajectoriesExpanded: boolean;
   entityColorOverrides: Record<string, string>;
   showLabelsOnUmapScatter: boolean;
 
   setActiveTrajectories: (trajectories: Set<string>) => void;
   setTrajectoryLineWidth: (width: number) => void;
+  setTrajectoryLabelBold: (bold: boolean) => void;
   setIsTrajectoriesExpanded: (expanded: boolean) => void;
   setEntityColorOverrides: (overrides: Record<string, string>) => void;
   setShowLabelsOnUmapScatter: (show: boolean) => void;
@@ -1263,12 +1265,14 @@ export const useSomStore = create<SOMState>((set, get) => ({
   // PathSOM (Trajectory) State
   activeTrajectories: new Set<string>(),
   trajectoryLineWidth: 2,
+  trajectoryLabelBold: false,
   isTrajectoriesExpanded: false,
   entityColorOverrides: {},
   showLabelsOnUmapScatter: false,
 
   setActiveTrajectories: (trajectories) => set({ activeTrajectories: trajectories }),
   setTrajectoryLineWidth: (width) => set({ trajectoryLineWidth: width }),
+  setTrajectoryLabelBold: (bold) => set({ trajectoryLabelBold: bold }),
   setIsTrajectoriesExpanded: (expanded) => set({ isTrajectoriesExpanded: expanded }),
   setEntityColorOverrides: (overrides) => set({ entityColorOverrides: overrides }),
   setShowLabelsOnUmapScatter: (show) => set({ showLabelsOnUmapScatter: show }),
@@ -2445,6 +2449,7 @@ export const useSomStore = create<SOMState>((set, get) => ({
       // PathSOM / Trajectories & Customizations
       activeTrajectories: Array.from(state.activeTrajectories || []),
       trajectoryLineWidth: state.trajectoryLineWidth,
+      trajectoryLabelBold: state.trajectoryLabelBold,
       isTrajectoriesExpanded: state.isTrajectoriesExpanded,
       entityColorOverrides: state.entityColorOverrides,
       showLabelsOnUmapScatter: state.showLabelsOnUmapScatter,
@@ -2602,6 +2607,7 @@ export const useSomStore = create<SOMState>((set, get) => ({
           // PathSOM / Trajectories & Customizations
           activeTrajectories: new Set(projectData.activeTrajectories || []),
           trajectoryLineWidth: projectData.trajectoryLineWidth ?? 2,
+          trajectoryLabelBold: projectData.trajectoryLabelBold ?? false,
           isTrajectoriesExpanded: projectData.isTrajectoriesExpanded ?? false,
           entityColorOverrides: projectData.entityColorOverrides || {},
           showLabelsOnUmapScatter: projectData.showLabelsOnUmapScatter ?? true,
@@ -2729,6 +2735,7 @@ export const useSomStore = create<SOMState>((set, get) => ({
       // PathSOM & Trajectories
       activeTrajectories: new Set(),
       trajectoryLineWidth: 2,
+      trajectoryLabelBold: false,
       isTrajectoriesExpanded: false,
       entityColorOverrides: {},
 

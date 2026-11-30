@@ -55,6 +55,7 @@ export const MallaHexagonal: React.FC<MallaHexagonalProps> = ({
     clusterLabels,
     showClusterLabels,
     showLabelsOnComponents,
+    trajectoryLabelBold,
     setShowLabels,
     setLabelSearchQuery,
     toggleLabelVisibility,
@@ -691,12 +692,12 @@ export const MallaHexagonal: React.FC<MallaHexagonalProps> = ({
                             dominantBaseline="alphabetic"
                             fill={traj.color}
                             stroke="#050508"
-                            strokeWidth={`${Math.max(0.04, trajFontSize * 0.22).toFixed(3)}`}
+                            strokeWidth={`${Math.max(trajectoryLabelBold ? 0.04 : 0.025, trajFontSize * (trajectoryLabelBold ? 0.22 : 0.12)).toFixed(3)}`}
                             paintOrder="stroke fill"
                             strokeLinejoin="round"
                             strokeLinecap="round"
                             fontSize={`${trajFontSize.toFixed(3)}`}
-                            fontWeight="900"
+                            fontWeight={trajectoryLabelBold ? "900" : "400"}
                             className="font-sans select-none pointer-events-none uppercase tracking-tight"
                             style={{ filter: 'drop-shadow(0px 0.08px 0.15px rgba(0,0,0,0.95))' }}
                           >
